@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>SONIC MARKETING | Article</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="cinema-nav">
+    <div class="nav-container">
+      <div class="logo">SM</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services-page.html">Services</a></li>
+        <li><a href="team-page.html">Our Team</a></li>
+        <li><a href="index.html#contact">Let's Talk</a></li>
+      </ul>
+      <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="scene-section article-detail-section">
+      <div class="container">
+        <a href="index.html#blog" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+        <div id="article-content" class="article-content-wrapper"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cinema-footer"><p>© 2025 SONIC MARKETING</p></footer>
+
+  <script type="module" src="data.js"></script>
+  <script type="module">
+    import { blogPosts } from './data.js';
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = parseInt(urlParams.get('id'));
+    const post = blogPosts.find(p => p.id === id);
+    const container = document.getElementById('article-content');
+    if (post && container) {
+      container.innerHTML = `
+        <div class="article-header"><h1>${post.title}</h1><div class="article-meta"><i class="far fa-calendar-alt"></i> ${post.date} &nbsp;|&nbsp; <i class="far fa-clock"></i> ${post.readTime}</div></div>
+        <div class="article-image"><img src="${post.image}" alt="${post.title}"></div>
+        <div class="article-body">${post.fullContent || post.excerpt}</div>
+      `;
+    } else {
+      container.innerHTML = '<p>Article not found.</p>';
+    }
+  </script>
+</body>
+</html>

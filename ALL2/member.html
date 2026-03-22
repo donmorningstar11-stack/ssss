@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>SONIC MARKETING | Team Member</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="cinema-nav">
+    <div class="nav-container">
+      <div class="logo">SM</div>
+      <ul class="nav-links">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#blog">Blog</a></li>
+        <li><a href="index.html#team">Our Team</a></li>
+        <li><a href="index.html#contact">Let's Talk</a></li>
+      </ul>
+      <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="scene-section member-detail-section">
+      <div class="container">
+        <a href="index.html#team" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Team</a>
+        <div id="member-detail-content" class="member-detail-wrapper"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cinema-footer"><p>© 2025 SONIC MARKETING</p></footer>
+
+  <script type="module" src="data.js"></script>
+  <script type="module">
+    import { teamMembers } from './data.js';
+    const allMembers = [...teamMembers.creative, ...teamMembers.technical, ...teamMembers.strategic];
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = parseInt(urlParams.get('id'));
+    const member = allMembers.find(m => m.id === id);
+    const container = document.getElementById('member-detail-content');
+    if (member && container) {
+      container.innerHTML = `
+        <div class="member-detail-card">
+          <div class="member-photo-large"><img src="${member.photo}" alt="${member.name}"></div>
+          <div class="member-info">
+            <h1>${member.name}</h1>
+            <h3>${member.role}</h3>
+            <div class="member-bio">${member.bio || "A visionary shaping the future of sonic marketing."}</div>
+            <div class="member-social"><i class="fab fa-linkedin"></i> <i class="fab fa-twitter"></i> <i class="fas fa-envelope"></i></div>
+          </div>
+        </div>
+      `;
+    } else {
+      container.innerHTML = '<p>Member not found.</p>';
+    }
+  </script>
+</body>
+</html>

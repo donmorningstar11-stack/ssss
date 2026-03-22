@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>SONIC MARKETING | Our Ensemble</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="cinema-nav">
+    <div class="nav-container">
+      <div class="logo">SM</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services-page.html">Services</a></li>
+        <li><a href="team-page.html" class="active">Our Team</a></li>
+        <li><a href="index.html#contact">Let's Talk</a></li>
+      </ul>
+      <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="team-detail-page">
+      <div class="container">
+        <div class="section-header">
+          <h2>THE <span class="accent">ENSEMBLE</span></h2>
+          <div class="section-line"></div>
+          <p>Meet the visionary behind SONIC MARKETING and our three pillars of expertise</p>
+        </div>
+
+        <!-- Owner Card -->
+        <div id="owner-card-container-page" class="owner-card-wrapper"></div>
+
+        <!-- Three Pillars -->
+        <div class="pillar-block">
+          <div class="pillar-header"><i class="fas fa-palette"></i><h3>CREATIVE GUILD</h3></div>
+          <div id="creative-grid-page" class="team-members-grid"></div>
+        </div>
+
+        <div class="pillar-block">
+          <div class="pillar-header"><i class="fas fa-microchip"></i><h3>TECHNICAL FORCE</h3></div>
+          <div id="technical-grid-page" class="team-members-grid"></div>
+        </div>
+
+        <div class="pillar-block">
+          <div class="pillar-header"><i class="fas fa-chalkboard-user"></i><h3>STRATEGY COLLECTIVE</h3></div>
+          <div id="strategic-grid-page" class="team-members-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cinema-footer">
+    <p>© 2025 SONIC MARKETING — Where every frame resonates.</p>
+  </footer>
+
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.128.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="team-script.js"></script>
+  <script type="module">
+    import { owner, teamMembers } from './data.js';
+
+    // Render owner card
+    const ownerContainer = document.getElementById('owner-card-container-page');
+    if (ownerContainer && owner) {
+      ownerContainer.innerHTML = `
+        <div class="owner-card">
+          <div class="owner-photo"><img src="${owner.photo}" alt="${owner.name}"></div>
+          <div class="owner-info">
+            <h3>${owner.name}</h3>
+            <p class="owner-role">${owner.role}</p>
+            <p class="owner-summary">${owner.summary}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render team grids
+    function renderTeamGrid(containerId, members) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = members.map(m => `
+        <div class="team-card">
+          <div class="team-photo"><img src="${m.photo}" alt="${m.name}"></div>
+          <h3>${m.name}</h3>
+          <p class="team-role">${m.role}</p>
+          <a href="member.html?id=${m.id}" class="btn-small">View Profile →</a>
+        </div>
+      `).join('');
+    }
+
+    renderTeamGrid('creative-grid-page', teamMembers.creative);
+    renderTeamGrid('technical-grid-page', teamMembers.technical);
+    renderTeamGrid('strategic-grid-page', teamMembers.strategic);
+  </script>
+</body>
+</html>
